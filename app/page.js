@@ -24,32 +24,27 @@ import {
   FlaskConical,
   Calculator,
   Award,
-  Landmark
+  Landmark,
+  Menu,
+  X,
+  ChevronDown,
+  ClipboardList,
+  Lock,
+  Building2,
+  ShieldCheck,
+  Calendar,
+  Paperclip,
+  Receipt,
+  Package,
+  Tag,
+  Puzzle,
+  TrendingUp,
+  Clock,
+  Eye,
+  AlertTriangle,
+  Smartphone,
+  FileText
 } from 'lucide-react';
-
-function IntroVideo({ onFinish }) {
-  return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-6" style={{background: '#0A0A0A'}}>
-      <button
-        onClick={onFinish}
-        className="absolute top-6 right-6 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-2 rounded-full transition-all duration-200 border border-white/20"
-      >
-        Saltar →
-      </button>
-      <div className="relative w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl">
-        <video
-          autoPlay
-          muted
-          playsInline
-          onEnded={onFinish}
-          className="w-full"
-        >
-          <source src="/intro.mp4" type="video/mp4" />
-        </video>
-      </div>
-    </div>
-  );
-}
 
 function FAQItem({ pregunta, respuesta }) {
   const [open, setOpen] = useState(false);
@@ -72,11 +67,7 @@ function FAQItem({ pregunta, respuesta }) {
 }
 
 export default function Home() {
-  const [showIntro, setShowIntro] = useState(true);
-
-  const handleIntroFinish = () => {
-    setShowIntro(false);
-  };
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const scrollToContact = () => {
     document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
@@ -89,53 +80,132 @@ export default function Home() {
   };
 
   return (
-    <>
-    {showIntro && <IntroVideo onFinish={handleIntroFinish} />}
     <div className="bg-[#F8F6F3] text-[#2C2C2C] overflow-x-hidden">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-[#E5E3DF]">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <img src="/halu-logo.png" alt="HALU" className="h-12 rounded-lg" />
-          </div>
-          <nav className="hidden md:flex gap-8 text-sm font-medium">
-            <a href="#plataforma" className="hover:text-[#FF6B7A] transition-colors">Plataforma</a>
-            <a href="#modulos" className="hover:text-[#FF6B7A] transition-colors">Módulos</a>
-            <a href="#planes" className="hover:text-[#FF6B7A] transition-colors">Planes</a>
-          </nav>
-          <div className="flex items-center gap-3">
-            <a
-              href="https://app.haluplataform.com/accounts/login/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 border-2 border-[#1B4B7A] text-[#1B4B7A] hover:bg-[#1B4B7A] hover:text-white font-medium px-3 md:px-5 py-2 rounded-md transition-colors text-xs md:text-sm"
+      <header className="fixed top-0 inset-x-0 z-50 px-3 md:px-4 pt-3 md:pt-4">
+        <div className="max-w-6xl mx-auto rounded-[28px] md:rounded-full bg-white/80 backdrop-blur-xl border border-white/60 shadow-[0_8px_30px_rgba(27,75,122,0.12)]">
+          <div className="px-4 md:px-6 py-2.5 md:py-3 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 flex-shrink-0">
+              <img src="/halu-logo.png" alt="HALU" className="h-9 md:h-11 rounded-lg" />
+            </div>
+
+            {/* Nav desktop */}
+            <nav className="hidden md:flex items-center gap-1 text-sm font-semibold text-[#1B4B7A]">
+              <a href="#plataforma" className="px-4 py-2 rounded-full hover:bg-[#1B4B7A]/[0.06] transition-colors">
+                Plataforma
+              </a>
+              <div className="group relative">
+                <a href="#modulos" className="px-4 py-2 rounded-full hover:bg-[#1B4B7A]/[0.06] transition-colors inline-flex items-center gap-1">
+                  Módulos
+                  <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" />
+                </a>
+                {/* Mega menú */}
+                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200">
+                  <div className="w-[560px] bg-white rounded-2xl shadow-2xl border border-[#E5E3DF] p-3 grid grid-cols-3 gap-2">
+                    {[
+                      { icon: BookOpen, title: 'Académico', desc: 'Mallas, notas y boletines', color: '#1B4B7A' },
+                      { icon: Users, title: 'Administrativo', desc: 'Matrícula, pagos y QR', color: '#FF6B7A' },
+                      { icon: Bell, title: 'Comunicación', desc: 'Familias conectadas', color: '#1B4B7A' },
+                    ].map((m, i) => (
+                      <a key={i} href="#modulos" className="flex flex-col gap-2 p-4 rounded-xl hover:bg-[#F8F6F3] transition-colors">
+                        <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{background: `${m.color}1A`}}>
+                          <m.icon className="w-5 h-5" style={{color: m.color}} />
+                        </div>
+                        <div className="font-bold text-sm text-[#1B4B7A]">{m.title}</div>
+                        <div className="text-xs text-[#6B6B6B] font-normal leading-snug">{m.desc}</div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <a href="#planes" className="px-4 py-2 rounded-full hover:bg-[#1B4B7A]/[0.06] transition-colors">
+                Planes
+              </a>
+            </nav>
+
+            <div className="hidden md:flex items-center gap-3 flex-shrink-0">
+              <a
+                href="https://app.haluplataform.com/accounts/login/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 border-2 border-[#1B4B7A] text-[#1B4B7A] hover:bg-[#1B4B7A] hover:text-white font-medium px-5 py-2 rounded-full transition-colors text-sm"
+              >
+                Ingresar
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <Button
+                onClick={scrollToContact}
+                className="bg-[#FF6B7A] hover:bg-[#FF5565] text-white font-medium px-6 rounded-full text-sm"
+              >
+                Contáctanos
+              </Button>
+            </div>
+
+            {/* Toggle móvil */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-[#1B4B7A]/[0.06] text-[#1B4B7A] flex-shrink-0"
+              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={mobileMenuOpen}
             >
-              Ingresar
-              <ArrowRight className="w-3 h-3 md:w-4 md:h-4" />
-            </a>
-            <Button
-              onClick={scrollToContact}
-              className="bg-[#FF6B7A] hover:bg-[#FF5565] text-white font-medium px-3 md:px-6 text-xs md:text-sm"
-            >
-              Contáctanos
-            </Button>
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
+
+          {/* Panel móvil */}
+          {mobileMenuOpen && (
+            <div className="md:hidden px-4 pb-4 pt-1 flex flex-col gap-1 border-t border-[#E5E3DF] mx-4">
+              <a href="#plataforma" onClick={() => setMobileMenuOpen(false)} className="px-4 py-3 rounded-xl hover:bg-[#F8F6F3] font-semibold text-[#1B4B7A]">
+                Plataforma
+              </a>
+              <a href="#modulos" onClick={() => setMobileMenuOpen(false)} className="px-4 py-3 rounded-xl hover:bg-[#F8F6F3] font-semibold text-[#1B4B7A]">
+                Módulos
+              </a>
+              <a href="#planes" onClick={() => setMobileMenuOpen(false)} className="px-4 py-3 rounded-xl hover:bg-[#F8F6F3] font-semibold text-[#1B4B7A]">
+                Planes
+              </a>
+              <div className="flex flex-col gap-2 mt-2 pt-3 border-t border-[#E5E3DF]">
+                <a
+                  href="https://app.haluplataform.com/accounts/login/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1 border-2 border-[#1B4B7A] text-[#1B4B7A] font-semibold px-5 py-2.5 rounded-xl text-sm"
+                >
+                  Ingresar
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <Button
+                  onClick={() => { setMobileMenuOpen(false); scrollToContact(); }}
+                  className="bg-[#FF6B7A] hover:bg-[#FF5565] text-white font-semibold rounded-xl"
+                >
+                  Contáctanos
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="relative px-6 overflow-hidden flex items-center" style={{height: '100dvh'}}>
-        <video autoPlay muted loop playsInline className="absolute z-0" style={{top:0, left:0, width:'100%', height:'100%', objectFit:'cover', objectPosition:'center center'}}>
-          <source src="/fondo-hero.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 z-10" style={{background: 'rgba(248,246,243,0.35)'}} />
-        <div className="relative z-20 max-w-7xl mx-auto w-full pt-20">
+      <section
+        className="relative px-6 overflow-hidden flex items-center"
+        style={{height: '100dvh', background: 'linear-gradient(135deg, #0A1A2F 0%, #15325A 45%, #1B4B7A 100%)'}}
+      >
+        <div
+          className="absolute inset-0 opacity-[0.15] pointer-events-none"
+          style={{backgroundImage: 'radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '28px 28px'}}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{backgroundImage: 'url(/hero-texture.webp)', backgroundSize: 'cover', backgroundPosition: 'center', mixBlendMode: 'screen', opacity: 0.16}}
+        />
+        <div className="relative z-20 max-w-7xl mx-auto w-full pt-24 md:pt-28">
         <div className="grid md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-7">
-            <div className="inline-block mb-3 px-4 py-2 bg-white rounded-full text-sm font-medium text-[#1B4B7A] border border-[#1B4B7A]/20">
+            <div className="inline-block mb-3 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium text-white border border-white/20">
               Software de gestión escolar colombiano
             </div>
-            <h1 className="font-display font-bold text-4xl md:text-7xl leading-[1.1] mb-4 text-[#1B4B7A]">
+            <h1 className="font-display font-bold text-4xl md:text-7xl leading-[1.1] mb-4 text-white">
               Todo el colegio,{' '}
               <span className="relative inline-block">
                 ordenado
@@ -145,23 +215,23 @@ export default function Home() {
               </span>
               {' '}y bajo control
             </h1>
-            <p className="text-base md:text-xl text-[#1B4B7A] font-medium mb-6 max-w-xl leading-relaxed drop-shadow-sm">
+            <p className="text-base md:text-xl text-white/80 font-medium mb-6 max-w-xl leading-relaxed">
               El sistema operativo escolar todo-en-uno que necesitan los colegios en Colombia. Sin hojas de cálculo, sin diez programas distintos.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 onClick={scrollToContact}
-                className="bg-[#1B4B7A] hover:bg-[#143A62] text-white font-semibold px-8 py-6 text-lg group"
+                className="bg-[#FF6B7A] hover:bg-[#FF5565] text-white font-semibold px-8 py-6 text-lg group"
               >
                 Solicita una demostración
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 variant="outline"
                 onClick={() => window.open('https://wa.me/573246868538', '_blank')}
-                className="border-2 border-[#1B4B7A] text-[#1B4B7A] hover:bg-[#1B4B7A] hover:text-white font-semibold px-8 py-6 text-lg"
+                className="border-2 border-white text-white hover:bg-white hover:text-[#1B4B7A] font-semibold px-8 py-6 text-lg bg-transparent"
               >
                 <svg className="mr-2 w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
@@ -170,52 +240,28 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="md:col-span-5 relative">
-            {/* Mobile: versión compacta */}
-            <div className="block md:hidden relative bg-white/90 rounded-xl shadow-xl p-3 border-2 border-[#1B4B7A]/10">
-              <div className="absolute -top-3 -right-2 bg-[#FF6B7A] text-white px-2 py-1 rounded-lg font-bold text-xs rotate-3">
+          <div className="md:col-span-5 relative flex items-center justify-center mt-10 md:mt-0">
+            <div
+              className="absolute w-64 h-64 md:w-[26rem] md:h-[26rem] rounded-full blur-3xl opacity-30 pointer-events-none"
+              style={{background: 'radial-gradient(circle, #FF6B7A 0%, transparent 70%)'}}
+            />
+            <div className="relative w-full max-w-[220px] md:max-w-sm">
+              <Image
+                src="/hero-student.webp"
+                alt="Estudiante colombiano usando la plataforma HALU en una tablet"
+                width={1100}
+                height={1749}
+                priority
+                className="w-full h-auto drop-shadow-2xl select-none"
+              />
+              <div className="absolute -top-2 -right-1 md:top-2 md:right-0 bg-white text-[#1B4B7A] px-3 py-1.5 rounded-lg font-bold text-xs md:text-sm shadow-lg rotate-3">
                 ✓ 100% colombiano
               </div>
-              <div className="flex flex-col gap-2 mt-1">
-                {[
-                  { icon: <GraduationCap className="w-3 h-3 text-white" />, color: 'bg-[#1B4B7A]', label: 'Académico completo' },
-                  { icon: <Brain className="w-3 h-3 text-white" />, color: 'bg-[#FF6B7A]', label: 'Inteligencia artificial' },
-                  { icon: <Bell className="w-3 h-3 text-white" />, color: 'bg-[#1B4B7A]', label: 'Comunicación en tiempo real' },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-2 bg-[#F8F6F3] px-2 py-1.5 rounded-lg">
-                    <div className={`w-5 h-5 ${item.color} rounded-md flex items-center justify-center flex-shrink-0`}>{item.icon}</div>
-                    <span className="text-xs font-semibold text-[#1B4B7A]">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            {/* Desktop: versión completa */}
-            <div className="hidden md:block relative bg-white rounded-2xl shadow-2xl p-6 border-4 border-[#1B4B7A]/10">
-              <div className="absolute -top-4 -right-4 bg-[#FF6B7A] text-white px-4 py-2 rounded-lg font-bold text-sm rotate-3">
-                ✓ 100% colombiano
-              </div>
-              <div className="space-y-4">
-                <div className="bg-[#F8F6F3] p-4 rounded-lg">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-[#1B4B7A] rounded-lg flex items-center justify-center"><GraduationCap className="w-6 h-6 text-white" /></div>
-                    <div className="text-sm font-semibold">Académico completo</div>
-                  </div>
-                  <div className="text-xs text-[#6B6B6B]">Mallas, planes de clase, notas y boletines</div>
+              <div className="absolute bottom-10 -left-2 md:bottom-16 md:-left-10 bg-white/95 backdrop-blur px-3 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                <div className="w-7 h-7 bg-[#FF6B7A] rounded-md flex items-center justify-center flex-shrink-0">
+                  <Brain className="w-4 h-4 text-white" />
                 </div>
-                <div className="bg-[#F8F6F3] p-4 rounded-lg">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-[#FF6B7A] rounded-lg flex items-center justify-center"><Brain className="w-6 h-6 text-white" /></div>
-                    <div className="text-sm font-semibold">Inteligencia artificial</div>
-                  </div>
-                  <div className="text-xs text-[#6B6B6B]">Planeación automática con Google Gemini</div>
-                </div>
-                <div className="bg-[#F8F6F3] p-4 rounded-lg">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-[#1B4B7A] rounded-lg flex items-center justify-center"><Bell className="w-6 h-6 text-white" /></div>
-                    <div className="text-sm font-semibold">Comunicación en tiempo real</div>
-                  </div>
-                  <div className="text-xs text-[#6B6B6B]">Familias conectadas con el colegio</div>
-                </div>
+                <span className="text-xs font-semibold text-[#1B4B7A]">IA incluida</span>
               </div>
             </div>
           </div>
@@ -223,28 +269,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats Franja */}
-      <section className="bg-white border-b border-[#E5E3DF] py-10 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            {[
-              { valor: '14', label: 'Módulos activos', sub: 'académicos, admin y comunicación' },
-              { valor: '100%', label: 'En la nube', sub: 'accede desde cualquier dispositivo' },
-              { valor: '∞', label: 'Instituciones', sub: 'arquitectura multi-tenant escalable' },
-              { valor: '108', label: 'Preguntas ICFES', sub: 'incluidas desde el primer día' },
-            ].map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-[#1B4B7A] mb-1">{stat.valor}</div>
-                <div className="font-semibold text-[#2C2C2C] text-sm md:text-base mb-1">{stat.label}</div>
-                <div className="text-xs text-[#6B6B6B] leading-tight">{stat.sub}</div>
-              </div>
-            ))}
+      {/* Franja utilitaria (bitono navy/coral) */}
+      <section className="relative">
+        <div className="grid md:grid-cols-12">
+          <div className="md:col-span-8 py-10 px-6" style={{background: '#10233D'}}>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+              {[
+                { valor: '14', label: 'Módulos activos', sub: 'académicos, admin y comunicación' },
+                { valor: '100%', label: 'En la nube', sub: 'accede desde cualquier dispositivo' },
+                { valor: '∞', label: 'Instituciones', sub: 'arquitectura multi-tenant escalable' },
+                { valor: '108', label: 'Preguntas ICFES', sub: 'incluidas desde el primer día' },
+              ].map((stat, i) => (
+                <div key={i} className="text-center md:text-left">
+                  <div className="text-3xl md:text-4xl font-bold text-white mb-1">{stat.valor}</div>
+                  <div className="font-semibold text-white text-sm md:text-base mb-1">{stat.label}</div>
+                  <div className="text-xs text-white/60 leading-tight">{stat.sub}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="md:col-span-4 py-8 px-6 flex flex-col justify-center gap-3 items-center md:items-start text-center md:text-left" style={{background: '#FF6B7A'}}>
+            <p className="text-white font-semibold text-lg leading-snug">
+              ¿Listo para ordenar tu colegio?
+            </p>
+            <Button
+              onClick={scrollToContact}
+              className="bg-white hover:bg-white/90 text-[#FF6B7A] font-semibold px-6 group"
+            >
+              Habla con un asesor
+              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Button>
           </div>
         </div>
       </section>
 
       {/* Problema Antes/Después */}
-      <section className="py-24 px-6 max-w-7xl mx-auto">
+      <section id="plataforma" className="py-24 px-6 max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
             Del caos al orden
@@ -328,14 +388,25 @@ export default function Home() {
       {/* Los 3 Grandes Mundos - Narrativa NO rejilla */}
       <section id="modulos" className="py-24 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-20">
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-6">
-              Tres mundos,{' '}
-              <span className="text-[#FF6B7A]">una sola plataforma</span>
-            </h2>
-            <p className="text-lg text-[#6B6B6B] max-w-3xl">
-              HALU integra todo lo que necesita un colegio colombiano moderno, desde la planeación curricular hasta el recaudo de pensiones.
-            </p>
+          <div className="mb-20 grid md:grid-cols-12 gap-10 items-center">
+            <div className="md:col-span-7">
+              <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-6">
+                Tres mundos,{' '}
+                <span className="text-[#FF6B7A]">una sola plataforma</span>
+              </h2>
+              <p className="text-lg text-[#6B6B6B] max-w-3xl">
+                HALU integra todo lo que necesita un colegio colombiano moderno, desde la planeación curricular hasta el recaudo de pensiones.
+              </p>
+            </div>
+            <div className="md:col-span-5">
+              <Image
+                src="/illus-colombia.webp"
+                width={1200}
+                height={677}
+                alt="Ilustración de estudiantes colombianos con elementos escolares"
+                className="w-full h-auto"
+              />
+            </div>
           </div>
 
           {/* Mundo 1: ACADÉMICO */}
@@ -360,7 +431,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <BookOpen className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-mallas.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Mallas y planes de clase</h4>
@@ -371,7 +442,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <BarChart3 className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-notas.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Libro de notas digital</h4>
@@ -382,7 +453,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Target className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-simulacros.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Simulacros Saber e ICFES</h4>
@@ -393,7 +464,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Shield className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-piar.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Inclusión con PIAR (Decreto 1421)</h4>
@@ -412,7 +483,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#FF6B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <QrCode className="w-6 h-6 text-[#FF6B7A]" />
+                      <Image src="/icons/icon-qr.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Asistencia con código QR</h4>
@@ -423,7 +494,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#FF6B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <UserCheck className="w-6 h-6 text-[#FF6B7A]" />
+                      <Image src="/icons/icon-matricula.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Admisiones y matrícula</h4>
@@ -434,7 +505,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#FF6B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <CreditCard className="w-6 h-6 text-[#FF6B7A]" />
+                      <Image src="/icons/icon-finanzas.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Finanzas y pagos en línea</h4>
@@ -445,7 +516,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#FF6B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Users className="w-6 h-6 text-[#FF6B7A]" />
+                      <Image src="/icons/icon-roles.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Roles diferenciados</h4>
@@ -494,7 +565,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Bell className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-notificaciones.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Notificaciones instantáneas</h4>
@@ -505,7 +576,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-mensajeria.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Mensajería integrada</h4>
@@ -516,7 +587,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <GraduationCap className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-portal.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Portal para familias</h4>
@@ -549,7 +620,7 @@ export default function Home() {
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 bg-[#FF6B7A] rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                    <Brain className="w-5 h-5" />
+                    <Image src="/icons/icon-ia.webp" width={20} height={20} alt="" className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="font-bold mb-1">Planeación de clases automática</h4>
@@ -630,13 +701,15 @@ export default function Home() {
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: '📋', titulo: 'Un PIAR por estudiante por año', desc: 'Con condición, estado del plan, compromisos documentados y ajustes por materia y período.' },
-                  { icon: '🤖', titulo: 'La IA lee los enunciados en voz alta', desc: '"Explícalo fácil": reescribe cualquier texto en lenguaje sencillo sin cambiar la respuesta correcta.' },
-                  { icon: '⏱️', titulo: 'Tiempo extra automático en evaluaciones', desc: 'El cuestionario amplía su temporizador según el apoyo definido para el estudiante. Sin intervención manual.' },
-                  { icon: '🔒', titulo: 'Control de acceso por rol', desc: 'Solo coordinación crea, edita o elimina el PIAR. Privacidad reforzada conforme a la Ley 1581/2012.' },
+                  { icon: ClipboardList, titulo: 'Un PIAR por estudiante por año', desc: 'Con condición, estado del plan, compromisos documentados y ajustes por materia y período.' },
+                  { icon: Brain, titulo: 'La IA lee los enunciados en voz alta', desc: '"Explícalo fácil": reescribe cualquier texto en lenguaje sencillo sin cambiar la respuesta correcta.' },
+                  { icon: Clock, titulo: 'Tiempo extra automático en evaluaciones', desc: 'El cuestionario amplía su temporizador según el apoyo definido para el estudiante. Sin intervención manual.' },
+                  { icon: Lock, titulo: 'Control de acceso por rol', desc: 'Solo coordinación crea, edita o elimina el PIAR. Privacidad reforzada conforme a la Ley 1581/2012.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#F8F6F3] transition-colors">
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <div className="w-10 h-10 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#FF6B7A]" />
+                    </div>
                     <div>
                       <h4 className="font-bold text-[#1B4B7A] mb-1">{item.titulo}</h4>
                       <p className="text-sm text-[#6B6B6B] leading-relaxed">{item.desc}</p>
@@ -748,13 +821,15 @@ export default function Home() {
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: '🗺️', titulo: '1.122 municipios DANE incluidos', desc: 'Departamentos, municipios, etnias, resguardos y EPS listos. El usuario selecciona de una lista, nunca digita a mano.' },
-                  { icon: '🏫', titulo: 'Sedes y grupos como los exige el SIMAT', desc: 'Administra varias sedes y organiza cada grado en grupos (01, 02, A, B…). Todo viaja al reporte oficial automáticamente.' },
-                  { icon: '📊', titulo: 'SIMPADE integrado', desc: 'Estrato, SISBÉN, régimen de salud, víctimas del conflicto y discapacidad capturados en la caracterización del estudiante.' },
-                  { icon: '🔐', titulo: '100% aislado por institución', desc: 'Cada colegio ve y exporta únicamente su propia matrícula. Sin mezclas, sin errores.' },
+                  { icon: MapPin, titulo: '1.122 municipios DANE incluidos', desc: 'Departamentos, municipios, etnias, resguardos y EPS listos. El usuario selecciona de una lista, nunca digita a mano.' },
+                  { icon: Building2, titulo: 'Sedes y grupos como los exige el SIMAT', desc: 'Administra varias sedes y organiza cada grado en grupos (01, 02, A, B…). Todo viaja al reporte oficial automáticamente.' },
+                  { icon: BarChart3, titulo: 'SIMPADE integrado', desc: 'Estrato, SISBÉN, régimen de salud, víctimas del conflicto y discapacidad capturados en la caracterización del estudiante.' },
+                  { icon: ShieldCheck, titulo: '100% aislado por institución', desc: 'Cada colegio ve y exporta únicamente su propia matrícula. Sin mezclas, sin errores.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-white transition-colors">
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <div className="w-10 h-10 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#1B4B7A]" />
+                    </div>
                     <div>
                       <h4 className="font-bold text-[#1B4B7A] mb-1">{item.titulo}</h4>
                       <p className="text-sm text-[#6B6B6B] leading-relaxed">{item.desc}</p>
@@ -774,10 +849,10 @@ export default function Home() {
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-4">
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#1B4B7A]/10 rounded-full text-sm font-semibold text-[#1B4B7A]">
-                  <Landmark className="w-4 h-4" /> Módulo 18 · Decreto 1075 de 2015 / Ley 715
+                  <Image src="/icons/icon-fse.webp" width={16} height={16} alt="" className="w-4 h-4" /> Módulo 18 · Decreto 1075 de 2015 / Ley 715
                 </div>
                 <div className="inline-flex items-center gap-2 px-3 py-2 bg-amber-400 rounded-full text-xs font-bold text-[#0F2A42] uppercase tracking-wide">
-                  🏛️ Exclusivo colegios oficiales
+                  <Landmark className="w-3.5 h-3.5" /> Exclusivo colegios oficiales
                 </div>
               </div>
               <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
@@ -787,20 +862,23 @@ export default function Home() {
               <p className="text-lg text-[#6B6B6B] mb-4 leading-relaxed">
                 Digitaliza el ciclo de presupuesto del Fondo de Servicios Educativos (FSE) que exige la ley para los colegios oficiales — todo por interfaz, con botones y reportes listos para los entes de control, sin comandos ni hojas de cálculo externas.
               </p>
-              <p className="text-sm font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-8">
-                ⚠️ Este módulo aplica únicamente a instituciones educativas oficiales/públicas que administran un FSE. Si tu colegio es privado, no lo necesitas — tu gestión financiera está cubierta por el módulo de Finanzas y Pagos.
+              <p className="text-sm font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-8 flex items-start gap-2">
+                <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                <span>Este módulo aplica únicamente a instituciones educativas oficiales/públicas que administran un FSE. Si tu colegio es privado, no lo necesitas — tu gestión financiera está cubierta por el módulo de Finanzas y Pagos.</span>
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: '🔒', titulo: 'Ciclo presupuestal completo y topado', desc: 'Apropiación → CDP → RP → Obligación → Orden de Pago. Cada etapa valida contra el saldo disponible de la anterior: es imposible comprometer o pagar más de lo presupuestado.' },
-                  { icon: '📅', titulo: 'Vigencias fiscales y rubros oficiales', desc: 'Apertura de vigencia y rubros de ingreso y gasto según el catálogo presupuestal público.' },
-                  { icon: '📎', titulo: 'Modificaciones con soporte documental', desc: 'Adiciones, reducciones y traslados entre rubros, con el acto administrativo cargado en PDF, JPG o PNG.' },
-                  { icon: '📊', titulo: 'Reportes listos para los entes de control', desc: 'Ejecución presupuestal de ingresos, gastos y balance, exportada en PDF lista para presentar.' },
-                  { icon: '🧾', titulo: 'Contabilidad, retenciones y tesorería', desc: 'Catálogo General de Cuentas (CGC), comprobantes contables, ReteFuente/ReteICA/estampillas y cuentas bancarias con saldo real.' },
-                  { icon: '📦', titulo: 'Almacén y manual en lenguaje sencillo', desc: 'Control de elementos de consumo y devolutivos con alerta de stock mínimo; todo pensado para personal administrativo no técnico.' },
+                  { icon: Lock, titulo: 'Ciclo presupuestal completo y topado', desc: 'Apropiación → CDP → RP → Obligación → Orden de Pago. Cada etapa valida contra el saldo disponible de la anterior: es imposible comprometer o pagar más de lo presupuestado.' },
+                  { icon: Calendar, titulo: 'Vigencias fiscales y rubros oficiales', desc: 'Apertura de vigencia y rubros de ingreso y gasto según el catálogo presupuestal público.' },
+                  { icon: Paperclip, titulo: 'Modificaciones con soporte documental', desc: 'Adiciones, reducciones y traslados entre rubros, con el acto administrativo cargado en PDF, JPG o PNG.' },
+                  { icon: BarChart3, titulo: 'Reportes listos para los entes de control', desc: 'Ejecución presupuestal de ingresos, gastos y balance, exportada en PDF lista para presentar.' },
+                  { icon: Receipt, titulo: 'Contabilidad, retenciones y tesorería', desc: 'Catálogo General de Cuentas (CGC), comprobantes contables, ReteFuente/ReteICA/estampillas y cuentas bancarias con saldo real.' },
+                  { icon: Package, titulo: 'Almacén y manual en lenguaje sencillo', desc: 'Control de elementos de consumo y devolutivos con alerta de stock mínimo; todo pensado para personal administrativo no técnico.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#F8F6F3] transition-colors">
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <div className="w-10 h-10 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#1B4B7A]" />
+                    </div>
                     <div>
                       <h4 className="font-bold text-[#1B4B7A] mb-1">{item.titulo}</h4>
                       <p className="text-sm text-[#6B6B6B] leading-relaxed">{item.desc}</p>
@@ -813,7 +891,7 @@ export default function Home() {
               <div className="bg-gradient-to-br from-[#1B4B7A] to-[#0F2A42] rounded-3xl p-8 text-white shadow-2xl">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 bg-[#FF6B7A] rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Landmark className="w-5 h-5 text-white" />
+                    <Image src="/icons/icon-fse.webp" width={24} height={24} alt="" className="w-6 h-6" />
                   </div>
                   <div>
                     <p className="font-bold text-lg">Ciclo Presupuestal FSE</p>
@@ -858,7 +936,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
               <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-[#FF6B7A]/10 rounded-full text-sm font-semibold text-[#FF6B7A]">
-                <FlaskConical className="w-4 h-4" /> Módulo 20 · Nuevo 2026
+                <Image src="/icons/icon-steam.webp" width={16} height={16} alt="" className="w-4 h-4" /> Módulo 20 · Nuevo 2026
               </div>
               <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
                 HALU STEAM: ciencia, tecnología y{' '}
@@ -869,14 +947,16 @@ export default function Home() {
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: '🧪', titulo: 'Simulaciones interactivas (PhET, GeoGebra)', desc: 'Física, química, matemáticas y biología, del catálogo público o del propio colegio.' },
-                  { icon: '📌', titulo: 'Categoría de evaluación al asignar', desc: 'El docente elige Saber, Saber Hacer o Ser; la nota pondera sola en el boletín.' },
-                  { icon: '🧩', titulo: 'Proyectos de Aprendizaje Basado en Problemas', desc: 'Con hitos, equipo de estudiantes y evidencias, enlazados a una actividad calificable propia.' },
-                  { icon: '🤖', titulo: 'Catálogo de Retos STEAM', desc: 'Plantillas de ingeniería y robótica de bajo costo, más tarjetas de competencias externas (FIRST LEGO League, VEX).' },
-                  { icon: '🏅', titulo: 'Insignias y portafolio del estudiante', desc: 'Microcredenciales y reconocimiento visible con todos sus proyectos y simulaciones en un solo lugar.' },
+                  { icon: FlaskConical, titulo: 'Simulaciones interactivas (PhET, GeoGebra)', desc: 'Física, química, matemáticas y biología, del catálogo público o del propio colegio.' },
+                  { icon: Tag, titulo: 'Categoría de evaluación al asignar', desc: 'El docente elige Saber, Saber Hacer o Ser; la nota pondera sola en el boletín.' },
+                  { icon: Puzzle, titulo: 'Proyectos de Aprendizaje Basado en Problemas', desc: 'Con hitos, equipo de estudiantes y evidencias, enlazados a una actividad calificable propia.' },
+                  { icon: Brain, titulo: 'Catálogo de Retos STEAM', desc: 'Plantillas de ingeniería y robótica de bajo costo, más tarjetas de competencias externas (FIRST LEGO League, VEX).' },
+                  { icon: Award, titulo: 'Insignias y portafolio del estudiante', desc: 'Microcredenciales y reconocimiento visible con todos sus proyectos y simulaciones en un solo lugar.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#F8F6F3] transition-colors">
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <div className="w-10 h-10 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#FF6B7A]" />
+                    </div>
                     <div>
                       <h4 className="font-bold text-[#1B4B7A] mb-1">{item.titulo}</h4>
                       <p className="text-sm text-[#6B6B6B] leading-relaxed">{item.desc}</p>
@@ -889,7 +969,7 @@ export default function Home() {
               <div className="bg-gradient-to-br from-[#1B4B7A] to-[#0F2A42] rounded-3xl p-8 text-white shadow-2xl">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 bg-[#FF6B7A] rounded-xl flex items-center justify-center flex-shrink-0">
-                    <FlaskConical className="w-5 h-5 text-white" />
+                    <Image src="/icons/icon-steam.webp" width={24} height={24} alt="" className="w-6 h-6" />
                   </div>
                   <div>
                     <p className="font-bold text-lg">Portafolio STEAM</p>
@@ -976,7 +1056,7 @@ export default function Home() {
             </div>
             <div className="order-1 md:order-2">
               <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-[#1B4B7A]/10 rounded-full text-sm font-semibold text-[#1B4B7A]">
-                <Calculator className="w-4 h-4" /> Módulo 21 · Nuevo 2026
+                <Image src="/icons/icon-math.webp" width={16} height={16} alt="" className="w-4 h-4" /> Módulo 21 · Nuevo 2026
               </div>
               <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
                 HALU Math: el nivel lo pone el{' '}
@@ -987,14 +1067,16 @@ export default function Home() {
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: '📈', titulo: 'Banco de ejercicios adaptativo por DBA', desc: '5 aciertos seguidos suben de nivel (Básico → Medio → Alto → Dominado); un error resetea la racha sin bajar de nivel.' },
-                  { icon: '🧮', titulo: 'Laboratorio Matemático con manipulativos', desc: 'Recta numérica abierta, bloques de base 10 y balanza de ecuaciones, de uso libre en clase.' },
-                  { icon: '🎯', titulo: 'Modo Reto conectado al mismo motor', desc: 'Los manipulativos también alimentan el motor de dominio del banco de ejercicios, sin un sistema aparte.' },
-                  { icon: '⏱️', titulo: 'Evaluación por fluidez', desc: 'Combina tiempo de respuesta y dudas antes de responder: un acierto lento y dubitativo no basta por sí solo para el dominio final.' },
-                  { icon: '👀', titulo: 'Progreso del Grupo, de un vistazo', desc: 'El docente ve el nivel de cada estudiante en cada DBA sin revisar uno por uno; la IA amplía el banco propio del colegio.' },
+                  { icon: TrendingUp, titulo: 'Banco de ejercicios adaptativo por DBA', desc: '5 aciertos seguidos suben de nivel (Básico → Medio → Alto → Dominado); un error resetea la racha sin bajar de nivel.' },
+                  { icon: Calculator, titulo: 'Laboratorio Matemático con manipulativos', desc: 'Recta numérica abierta, bloques de base 10 y balanza de ecuaciones, de uso libre en clase.' },
+                  { icon: Target, titulo: 'Modo Reto conectado al mismo motor', desc: 'Los manipulativos también alimentan el motor de dominio del banco de ejercicios, sin un sistema aparte.' },
+                  { icon: Clock, titulo: 'Evaluación por fluidez', desc: 'Combina tiempo de respuesta y dudas antes de responder: un acierto lento y dubitativo no basta por sí solo para el dominio final.' },
+                  { icon: Eye, titulo: 'Progreso del Grupo, de un vistazo', desc: 'El docente ve el nivel de cada estudiante en cada DBA sin revisar uno por uno; la IA amplía el banco propio del colegio.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-white transition-colors">
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <div className="w-10 h-10 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#1B4B7A]" />
+                    </div>
                     <div>
                       <h4 className="font-bold text-[#1B4B7A] mb-1">{item.titulo}</h4>
                       <p className="text-sm text-[#6B6B6B] leading-relaxed">{item.desc}</p>
@@ -1013,7 +1095,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
               <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-[#1B4B7A]/10 rounded-full text-sm font-medium text-[#1B4B7A]">
-                <span>📱</span> Sin tiendas, sin descargas
+                <Smartphone className="w-4 h-4" /> Sin tiendas, sin descargas
               </div>
               <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
                 Tu colegio, siempre{' '}
@@ -1175,13 +1257,24 @@ export default function Home() {
       {/* Planes */}
       <section id="planes" className="py-24 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
-              Planes a la medida de tu colegio
-            </h2>
-            <p className="text-lg text-[#6B6B6B] max-w-2xl mx-auto">
-              No cobramos por usuario: cobramos por institución. Así de simple.
-            </p>
+          <div className="mb-16 grid md:grid-cols-12 gap-10 items-center">
+            <div className="md:col-span-7 text-center md:text-left">
+              <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
+                Planes a la medida de tu colegio
+              </h2>
+              <p className="text-lg text-[#6B6B6B] max-w-2xl mx-auto md:mx-0">
+                No cobramos por usuario: cobramos por institución. Así de simple.
+              </p>
+            </div>
+            <div className="md:col-span-5 hidden md:block">
+              <Image
+                src="/illus-reclined.webp"
+                width={1100}
+                height={1017}
+                alt="Ilustración de estudiante recostado leyendo"
+                className="w-full h-auto rounded-2xl"
+              />
+            </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
@@ -1340,7 +1433,7 @@ export default function Home() {
             {/* Texto */}
             <div className="flex-1 text-center md:text-left">
               <div className="inline-flex items-center gap-2 mb-3 bg-white/10 px-3 py-1 rounded-full text-white/80 text-sm">
-                <span>📄</span> Documento oficial · 14 módulos · Precios · Implementación
+                <FileText className="w-4 h-4" /> Documento oficial · 14 módulos · Precios · Implementación
               </div>
               <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-3">
                 Llévate toda la información<br className="hidden md:block" /> en un solo documento
@@ -1375,8 +1468,16 @@ export default function Home() {
       </section>
 
       {/* CTA Final */}
-      <section className="py-24 px-6 bg-[#1B4B7A] text-white">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="py-24 px-6 bg-[#1B4B7A] text-white relative overflow-hidden">
+        <Image
+          src="/illus-girl.webp"
+          width={300}
+          height={475}
+          alt=""
+          aria-hidden="true"
+          className="hidden lg:block absolute bottom-0 left-0 h-[420px] w-auto object-contain pointer-events-none select-none"
+        />
+        <div className="max-w-4xl mx-auto text-center relative z-10">
           <h2 className="font-display font-bold text-4xl md:text-6xl mb-6">
             ¿Listo para ordenar tu colegio?
           </h2>
@@ -1500,6 +1601,5 @@ export default function Home() {
         </div>
       </footer>
     </div>
-    </>
   );
 }
