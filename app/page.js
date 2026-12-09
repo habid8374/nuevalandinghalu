@@ -189,15 +189,19 @@ export default function Home() {
       {/* Hero Section */}
       <section
         className="relative px-6 overflow-hidden flex items-center"
-        style={{height: '100dvh', background: 'linear-gradient(135deg, #0A1A2F 0%, #15325A 45%, #1B4B7A 100%)'}}
+        style={{height: '100dvh', background: '#0A1A2F'}}
       >
         <div
-          className="absolute inset-0 opacity-[0.15] pointer-events-none"
-          style={{backgroundImage: 'radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '28px 28px'}}
+          className="absolute inset-0 pointer-events-none"
+          style={{backgroundImage: 'url(/hero-school-bg.webp)', backgroundSize: 'cover', backgroundPosition: 'center 30%'}}
         />
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{backgroundImage: 'url(/hero-texture.webp)', backgroundSize: 'cover', backgroundPosition: 'center', mixBlendMode: 'screen', opacity: 0.16}}
+          style={{background: 'linear-gradient(100deg, rgba(10,26,47,0.95) 0%, rgba(10,26,47,0.85) 30%, rgba(13,37,66,0.6) 55%, rgba(21,50,90,0.35) 75%, rgba(27,75,122,0.25) 100%)'}}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.1] pointer-events-none"
+          style={{backgroundImage: 'radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '28px 28px'}}
         />
         <div className="relative z-20 max-w-7xl mx-auto w-full pt-24 md:pt-28">
         <div className="grid md:grid-cols-12 gap-8 items-center">
