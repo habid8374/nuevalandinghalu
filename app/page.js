@@ -27,7 +27,23 @@ import {
   Landmark,
   Menu,
   X,
-  ChevronDown
+  ChevronDown,
+  ClipboardList,
+  Lock,
+  Building2,
+  ShieldCheck,
+  Calendar,
+  Paperclip,
+  Receipt,
+  Package,
+  Tag,
+  Puzzle,
+  TrendingUp,
+  Clock,
+  Eye,
+  AlertTriangle,
+  Smartphone,
+  FileText
 } from 'lucide-react';
 
 function FAQItem({ pregunta, respuesta }) {
@@ -178,6 +194,10 @@ export default function Home() {
         <div
           className="absolute inset-0 opacity-[0.15] pointer-events-none"
           style={{backgroundImage: 'radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '28px 28px'}}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{backgroundImage: 'url(/hero-texture.webp)', backgroundSize: 'cover', backgroundPosition: 'center', mixBlendMode: 'screen', opacity: 0.16}}
         />
         <div className="relative z-20 max-w-7xl mx-auto w-full pt-24 md:pt-28">
         <div className="grid md:grid-cols-12 gap-8 items-center">
@@ -368,14 +388,25 @@ export default function Home() {
       {/* Los 3 Grandes Mundos - Narrativa NO rejilla */}
       <section id="modulos" className="py-24 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-20">
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-6">
-              Tres mundos,{' '}
-              <span className="text-[#FF6B7A]">una sola plataforma</span>
-            </h2>
-            <p className="text-lg text-[#6B6B6B] max-w-3xl">
-              HALU integra todo lo que necesita un colegio colombiano moderno, desde la planeación curricular hasta el recaudo de pensiones.
-            </p>
+          <div className="mb-20 grid md:grid-cols-12 gap-10 items-center">
+            <div className="md:col-span-7">
+              <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-6">
+                Tres mundos,{' '}
+                <span className="text-[#FF6B7A]">una sola plataforma</span>
+              </h2>
+              <p className="text-lg text-[#6B6B6B] max-w-3xl">
+                HALU integra todo lo que necesita un colegio colombiano moderno, desde la planeación curricular hasta el recaudo de pensiones.
+              </p>
+            </div>
+            <div className="md:col-span-5">
+              <Image
+                src="/illus-colombia.webp"
+                width={1200}
+                height={677}
+                alt="Ilustración de estudiantes colombianos con elementos escolares"
+                className="w-full h-auto"
+              />
+            </div>
           </div>
 
           {/* Mundo 1: ACADÉMICO */}
@@ -400,7 +431,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <BookOpen className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-mallas.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Mallas y planes de clase</h4>
@@ -411,7 +442,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <BarChart3 className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-notas.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Libro de notas digital</h4>
@@ -422,7 +453,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Target className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-simulacros.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Simulacros Saber e ICFES</h4>
@@ -433,7 +464,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Shield className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-piar.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Inclusión con PIAR (Decreto 1421)</h4>
@@ -452,7 +483,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#FF6B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <QrCode className="w-6 h-6 text-[#FF6B7A]" />
+                      <Image src="/icons/icon-qr.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Asistencia con código QR</h4>
@@ -463,7 +494,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#FF6B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <UserCheck className="w-6 h-6 text-[#FF6B7A]" />
+                      <Image src="/icons/icon-matricula.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Admisiones y matrícula</h4>
@@ -474,7 +505,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#FF6B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <CreditCard className="w-6 h-6 text-[#FF6B7A]" />
+                      <Image src="/icons/icon-finanzas.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Finanzas y pagos en línea</h4>
@@ -485,7 +516,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#FF6B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Users className="w-6 h-6 text-[#FF6B7A]" />
+                      <Image src="/icons/icon-roles.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Roles diferenciados</h4>
@@ -534,7 +565,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Bell className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-notificaciones.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Notificaciones instantáneas</h4>
@@ -545,7 +576,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-mensajeria.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Mensajería integrada</h4>
@@ -556,7 +587,7 @@ export default function Home() {
                 <Card className="p-6 border-2 border-[#E5E3DF] hover:border-[#1B4B7A] transition-all duration-300 hover:shadow-lg">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <GraduationCap className="w-6 h-6 text-[#1B4B7A]" />
+                      <Image src="/icons/icon-portal.webp" width={32} height={32} alt="" className="w-8 h-8" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2 text-[#1B4B7A]">Portal para familias</h4>
@@ -589,7 +620,7 @@ export default function Home() {
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 bg-[#FF6B7A] rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                    <Brain className="w-5 h-5" />
+                    <Image src="/icons/icon-ia.webp" width={20} height={20} alt="" className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="font-bold mb-1">Planeación de clases automática</h4>
@@ -670,13 +701,15 @@ export default function Home() {
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: '📋', titulo: 'Un PIAR por estudiante por año', desc: 'Con condición, estado del plan, compromisos documentados y ajustes por materia y período.' },
-                  { icon: '🤖', titulo: 'La IA lee los enunciados en voz alta', desc: '"Explícalo fácil": reescribe cualquier texto en lenguaje sencillo sin cambiar la respuesta correcta.' },
-                  { icon: '⏱️', titulo: 'Tiempo extra automático en evaluaciones', desc: 'El cuestionario amplía su temporizador según el apoyo definido para el estudiante. Sin intervención manual.' },
-                  { icon: '🔒', titulo: 'Control de acceso por rol', desc: 'Solo coordinación crea, edita o elimina el PIAR. Privacidad reforzada conforme a la Ley 1581/2012.' },
+                  { icon: ClipboardList, titulo: 'Un PIAR por estudiante por año', desc: 'Con condición, estado del plan, compromisos documentados y ajustes por materia y período.' },
+                  { icon: Brain, titulo: 'La IA lee los enunciados en voz alta', desc: '"Explícalo fácil": reescribe cualquier texto en lenguaje sencillo sin cambiar la respuesta correcta.' },
+                  { icon: Clock, titulo: 'Tiempo extra automático en evaluaciones', desc: 'El cuestionario amplía su temporizador según el apoyo definido para el estudiante. Sin intervención manual.' },
+                  { icon: Lock, titulo: 'Control de acceso por rol', desc: 'Solo coordinación crea, edita o elimina el PIAR. Privacidad reforzada conforme a la Ley 1581/2012.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#F8F6F3] transition-colors">
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <div className="w-10 h-10 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#FF6B7A]" />
+                    </div>
                     <div>
                       <h4 className="font-bold text-[#1B4B7A] mb-1">{item.titulo}</h4>
                       <p className="text-sm text-[#6B6B6B] leading-relaxed">{item.desc}</p>
@@ -788,13 +821,15 @@ export default function Home() {
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: '🗺️', titulo: '1.122 municipios DANE incluidos', desc: 'Departamentos, municipios, etnias, resguardos y EPS listos. El usuario selecciona de una lista, nunca digita a mano.' },
-                  { icon: '🏫', titulo: 'Sedes y grupos como los exige el SIMAT', desc: 'Administra varias sedes y organiza cada grado en grupos (01, 02, A, B…). Todo viaja al reporte oficial automáticamente.' },
-                  { icon: '📊', titulo: 'SIMPADE integrado', desc: 'Estrato, SISBÉN, régimen de salud, víctimas del conflicto y discapacidad capturados en la caracterización del estudiante.' },
-                  { icon: '🔐', titulo: '100% aislado por institución', desc: 'Cada colegio ve y exporta únicamente su propia matrícula. Sin mezclas, sin errores.' },
+                  { icon: MapPin, titulo: '1.122 municipios DANE incluidos', desc: 'Departamentos, municipios, etnias, resguardos y EPS listos. El usuario selecciona de una lista, nunca digita a mano.' },
+                  { icon: Building2, titulo: 'Sedes y grupos como los exige el SIMAT', desc: 'Administra varias sedes y organiza cada grado en grupos (01, 02, A, B…). Todo viaja al reporte oficial automáticamente.' },
+                  { icon: BarChart3, titulo: 'SIMPADE integrado', desc: 'Estrato, SISBÉN, régimen de salud, víctimas del conflicto y discapacidad capturados en la caracterización del estudiante.' },
+                  { icon: ShieldCheck, titulo: '100% aislado por institución', desc: 'Cada colegio ve y exporta únicamente su propia matrícula. Sin mezclas, sin errores.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-white transition-colors">
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <div className="w-10 h-10 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#1B4B7A]" />
+                    </div>
                     <div>
                       <h4 className="font-bold text-[#1B4B7A] mb-1">{item.titulo}</h4>
                       <p className="text-sm text-[#6B6B6B] leading-relaxed">{item.desc}</p>
@@ -814,10 +849,10 @@ export default function Home() {
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-4">
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#1B4B7A]/10 rounded-full text-sm font-semibold text-[#1B4B7A]">
-                  <Landmark className="w-4 h-4" /> Módulo 18 · Decreto 1075 de 2015 / Ley 715
+                  <Image src="/icons/icon-fse.webp" width={16} height={16} alt="" className="w-4 h-4" /> Módulo 18 · Decreto 1075 de 2015 / Ley 715
                 </div>
                 <div className="inline-flex items-center gap-2 px-3 py-2 bg-amber-400 rounded-full text-xs font-bold text-[#0F2A42] uppercase tracking-wide">
-                  🏛️ Exclusivo colegios oficiales
+                  <Landmark className="w-3.5 h-3.5" /> Exclusivo colegios oficiales
                 </div>
               </div>
               <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
@@ -827,20 +862,23 @@ export default function Home() {
               <p className="text-lg text-[#6B6B6B] mb-4 leading-relaxed">
                 Digitaliza el ciclo de presupuesto del Fondo de Servicios Educativos (FSE) que exige la ley para los colegios oficiales — todo por interfaz, con botones y reportes listos para los entes de control, sin comandos ni hojas de cálculo externas.
               </p>
-              <p className="text-sm font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-8">
-                ⚠️ Este módulo aplica únicamente a instituciones educativas oficiales/públicas que administran un FSE. Si tu colegio es privado, no lo necesitas — tu gestión financiera está cubierta por el módulo de Finanzas y Pagos.
+              <p className="text-sm font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-8 flex items-start gap-2">
+                <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                <span>Este módulo aplica únicamente a instituciones educativas oficiales/públicas que administran un FSE. Si tu colegio es privado, no lo necesitas — tu gestión financiera está cubierta por el módulo de Finanzas y Pagos.</span>
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: '🔒', titulo: 'Ciclo presupuestal completo y topado', desc: 'Apropiación → CDP → RP → Obligación → Orden de Pago. Cada etapa valida contra el saldo disponible de la anterior: es imposible comprometer o pagar más de lo presupuestado.' },
-                  { icon: '📅', titulo: 'Vigencias fiscales y rubros oficiales', desc: 'Apertura de vigencia y rubros de ingreso y gasto según el catálogo presupuestal público.' },
-                  { icon: '📎', titulo: 'Modificaciones con soporte documental', desc: 'Adiciones, reducciones y traslados entre rubros, con el acto administrativo cargado en PDF, JPG o PNG.' },
-                  { icon: '📊', titulo: 'Reportes listos para los entes de control', desc: 'Ejecución presupuestal de ingresos, gastos y balance, exportada en PDF lista para presentar.' },
-                  { icon: '🧾', titulo: 'Contabilidad, retenciones y tesorería', desc: 'Catálogo General de Cuentas (CGC), comprobantes contables, ReteFuente/ReteICA/estampillas y cuentas bancarias con saldo real.' },
-                  { icon: '📦', titulo: 'Almacén y manual en lenguaje sencillo', desc: 'Control de elementos de consumo y devolutivos con alerta de stock mínimo; todo pensado para personal administrativo no técnico.' },
+                  { icon: Lock, titulo: 'Ciclo presupuestal completo y topado', desc: 'Apropiación → CDP → RP → Obligación → Orden de Pago. Cada etapa valida contra el saldo disponible de la anterior: es imposible comprometer o pagar más de lo presupuestado.' },
+                  { icon: Calendar, titulo: 'Vigencias fiscales y rubros oficiales', desc: 'Apertura de vigencia y rubros de ingreso y gasto según el catálogo presupuestal público.' },
+                  { icon: Paperclip, titulo: 'Modificaciones con soporte documental', desc: 'Adiciones, reducciones y traslados entre rubros, con el acto administrativo cargado en PDF, JPG o PNG.' },
+                  { icon: BarChart3, titulo: 'Reportes listos para los entes de control', desc: 'Ejecución presupuestal de ingresos, gastos y balance, exportada en PDF lista para presentar.' },
+                  { icon: Receipt, titulo: 'Contabilidad, retenciones y tesorería', desc: 'Catálogo General de Cuentas (CGC), comprobantes contables, ReteFuente/ReteICA/estampillas y cuentas bancarias con saldo real.' },
+                  { icon: Package, titulo: 'Almacén y manual en lenguaje sencillo', desc: 'Control de elementos de consumo y devolutivos con alerta de stock mínimo; todo pensado para personal administrativo no técnico.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#F8F6F3] transition-colors">
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <div className="w-10 h-10 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#1B4B7A]" />
+                    </div>
                     <div>
                       <h4 className="font-bold text-[#1B4B7A] mb-1">{item.titulo}</h4>
                       <p className="text-sm text-[#6B6B6B] leading-relaxed">{item.desc}</p>
@@ -853,7 +891,7 @@ export default function Home() {
               <div className="bg-gradient-to-br from-[#1B4B7A] to-[#0F2A42] rounded-3xl p-8 text-white shadow-2xl">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 bg-[#FF6B7A] rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Landmark className="w-5 h-5 text-white" />
+                    <Image src="/icons/icon-fse.webp" width={24} height={24} alt="" className="w-6 h-6" />
                   </div>
                   <div>
                     <p className="font-bold text-lg">Ciclo Presupuestal FSE</p>
@@ -898,7 +936,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
               <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-[#FF6B7A]/10 rounded-full text-sm font-semibold text-[#FF6B7A]">
-                <FlaskConical className="w-4 h-4" /> Módulo 20 · Nuevo 2026
+                <Image src="/icons/icon-steam.webp" width={16} height={16} alt="" className="w-4 h-4" /> Módulo 20 · Nuevo 2026
               </div>
               <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
                 HALU STEAM: ciencia, tecnología y{' '}
@@ -909,14 +947,16 @@ export default function Home() {
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: '🧪', titulo: 'Simulaciones interactivas (PhET, GeoGebra)', desc: 'Física, química, matemáticas y biología, del catálogo público o del propio colegio.' },
-                  { icon: '📌', titulo: 'Categoría de evaluación al asignar', desc: 'El docente elige Saber, Saber Hacer o Ser; la nota pondera sola en el boletín.' },
-                  { icon: '🧩', titulo: 'Proyectos de Aprendizaje Basado en Problemas', desc: 'Con hitos, equipo de estudiantes y evidencias, enlazados a una actividad calificable propia.' },
-                  { icon: '🤖', titulo: 'Catálogo de Retos STEAM', desc: 'Plantillas de ingeniería y robótica de bajo costo, más tarjetas de competencias externas (FIRST LEGO League, VEX).' },
-                  { icon: '🏅', titulo: 'Insignias y portafolio del estudiante', desc: 'Microcredenciales y reconocimiento visible con todos sus proyectos y simulaciones en un solo lugar.' },
+                  { icon: FlaskConical, titulo: 'Simulaciones interactivas (PhET, GeoGebra)', desc: 'Física, química, matemáticas y biología, del catálogo público o del propio colegio.' },
+                  { icon: Tag, titulo: 'Categoría de evaluación al asignar', desc: 'El docente elige Saber, Saber Hacer o Ser; la nota pondera sola en el boletín.' },
+                  { icon: Puzzle, titulo: 'Proyectos de Aprendizaje Basado en Problemas', desc: 'Con hitos, equipo de estudiantes y evidencias, enlazados a una actividad calificable propia.' },
+                  { icon: Brain, titulo: 'Catálogo de Retos STEAM', desc: 'Plantillas de ingeniería y robótica de bajo costo, más tarjetas de competencias externas (FIRST LEGO League, VEX).' },
+                  { icon: Award, titulo: 'Insignias y portafolio del estudiante', desc: 'Microcredenciales y reconocimiento visible con todos sus proyectos y simulaciones en un solo lugar.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#F8F6F3] transition-colors">
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <div className="w-10 h-10 bg-[#FF6B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#FF6B7A]" />
+                    </div>
                     <div>
                       <h4 className="font-bold text-[#1B4B7A] mb-1">{item.titulo}</h4>
                       <p className="text-sm text-[#6B6B6B] leading-relaxed">{item.desc}</p>
@@ -929,7 +969,7 @@ export default function Home() {
               <div className="bg-gradient-to-br from-[#1B4B7A] to-[#0F2A42] rounded-3xl p-8 text-white shadow-2xl">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 bg-[#FF6B7A] rounded-xl flex items-center justify-center flex-shrink-0">
-                    <FlaskConical className="w-5 h-5 text-white" />
+                    <Image src="/icons/icon-steam.webp" width={24} height={24} alt="" className="w-6 h-6" />
                   </div>
                   <div>
                     <p className="font-bold text-lg">Portafolio STEAM</p>
@@ -1016,7 +1056,7 @@ export default function Home() {
             </div>
             <div className="order-1 md:order-2">
               <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-[#1B4B7A]/10 rounded-full text-sm font-semibold text-[#1B4B7A]">
-                <Calculator className="w-4 h-4" /> Módulo 21 · Nuevo 2026
+                <Image src="/icons/icon-math.webp" width={16} height={16} alt="" className="w-4 h-4" /> Módulo 21 · Nuevo 2026
               </div>
               <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
                 HALU Math: el nivel lo pone el{' '}
@@ -1027,14 +1067,16 @@ export default function Home() {
               </p>
               <div className="space-y-4">
                 {[
-                  { icon: '📈', titulo: 'Banco de ejercicios adaptativo por DBA', desc: '5 aciertos seguidos suben de nivel (Básico → Medio → Alto → Dominado); un error resetea la racha sin bajar de nivel.' },
-                  { icon: '🧮', titulo: 'Laboratorio Matemático con manipulativos', desc: 'Recta numérica abierta, bloques de base 10 y balanza de ecuaciones, de uso libre en clase.' },
-                  { icon: '🎯', titulo: 'Modo Reto conectado al mismo motor', desc: 'Los manipulativos también alimentan el motor de dominio del banco de ejercicios, sin un sistema aparte.' },
-                  { icon: '⏱️', titulo: 'Evaluación por fluidez', desc: 'Combina tiempo de respuesta y dudas antes de responder: un acierto lento y dubitativo no basta por sí solo para el dominio final.' },
-                  { icon: '👀', titulo: 'Progreso del Grupo, de un vistazo', desc: 'El docente ve el nivel de cada estudiante en cada DBA sin revisar uno por uno; la IA amplía el banco propio del colegio.' },
+                  { icon: TrendingUp, titulo: 'Banco de ejercicios adaptativo por DBA', desc: '5 aciertos seguidos suben de nivel (Básico → Medio → Alto → Dominado); un error resetea la racha sin bajar de nivel.' },
+                  { icon: Calculator, titulo: 'Laboratorio Matemático con manipulativos', desc: 'Recta numérica abierta, bloques de base 10 y balanza de ecuaciones, de uso libre en clase.' },
+                  { icon: Target, titulo: 'Modo Reto conectado al mismo motor', desc: 'Los manipulativos también alimentan el motor de dominio del banco de ejercicios, sin un sistema aparte.' },
+                  { icon: Clock, titulo: 'Evaluación por fluidez', desc: 'Combina tiempo de respuesta y dudas antes de responder: un acierto lento y dubitativo no basta por sí solo para el dominio final.' },
+                  { icon: Eye, titulo: 'Progreso del Grupo, de un vistazo', desc: 'El docente ve el nivel de cada estudiante en cada DBA sin revisar uno por uno; la IA amplía el banco propio del colegio.' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl hover:bg-white transition-colors">
-                    <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                    <div className="w-10 h-10 bg-[#1B4B7A]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#1B4B7A]" />
+                    </div>
                     <div>
                       <h4 className="font-bold text-[#1B4B7A] mb-1">{item.titulo}</h4>
                       <p className="text-sm text-[#6B6B6B] leading-relaxed">{item.desc}</p>
@@ -1053,7 +1095,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
               <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-[#1B4B7A]/10 rounded-full text-sm font-medium text-[#1B4B7A]">
-                <span>📱</span> Sin tiendas, sin descargas
+                <Smartphone className="w-4 h-4" /> Sin tiendas, sin descargas
               </div>
               <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
                 Tu colegio, siempre{' '}
@@ -1215,13 +1257,24 @@ export default function Home() {
       {/* Planes */}
       <section id="planes" className="py-24 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
-              Planes a la medida de tu colegio
-            </h2>
-            <p className="text-lg text-[#6B6B6B] max-w-2xl mx-auto">
-              No cobramos por usuario: cobramos por institución. Así de simple.
-            </p>
+          <div className="mb-16 grid md:grid-cols-12 gap-10 items-center">
+            <div className="md:col-span-7 text-center md:text-left">
+              <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
+                Planes a la medida de tu colegio
+              </h2>
+              <p className="text-lg text-[#6B6B6B] max-w-2xl mx-auto md:mx-0">
+                No cobramos por usuario: cobramos por institución. Así de simple.
+              </p>
+            </div>
+            <div className="md:col-span-5 hidden md:block">
+              <Image
+                src="/illus-reclined.webp"
+                width={1100}
+                height={1017}
+                alt="Ilustración de estudiante recostado leyendo"
+                className="w-full h-auto rounded-2xl"
+              />
+            </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
@@ -1380,7 +1433,7 @@ export default function Home() {
             {/* Texto */}
             <div className="flex-1 text-center md:text-left">
               <div className="inline-flex items-center gap-2 mb-3 bg-white/10 px-3 py-1 rounded-full text-white/80 text-sm">
-                <span>📄</span> Documento oficial · 14 módulos · Precios · Implementación
+                <FileText className="w-4 h-4" /> Documento oficial · 14 módulos · Precios · Implementación
               </div>
               <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-3">
                 Llévate toda la información<br className="hidden md:block" /> en un solo documento
@@ -1415,8 +1468,16 @@ export default function Home() {
       </section>
 
       {/* CTA Final */}
-      <section className="py-24 px-6 bg-[#1B4B7A] text-white">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="py-24 px-6 bg-[#1B4B7A] text-white relative overflow-hidden">
+        <Image
+          src="/illus-girl.webp"
+          width={300}
+          height={475}
+          alt=""
+          aria-hidden="true"
+          className="hidden lg:block absolute bottom-0 left-0 h-[420px] w-auto object-contain pointer-events-none select-none"
+        />
+        <div className="max-w-4xl mx-auto text-center relative z-10">
           <h2 className="font-display font-bold text-4xl md:text-6xl mb-6">
             ¿Listo para ordenar tu colegio?
           </h2>
