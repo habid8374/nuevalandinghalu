@@ -124,18 +124,21 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative px-6 overflow-hidden flex items-center" style={{height: '100dvh'}}>
-        <video autoPlay muted loop playsInline className="absolute z-0" style={{top:0, left:0, width:'100%', height:'100%', objectFit:'cover', objectPosition:'center center'}}>
-          <source src="/fondo-hero.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 z-10" style={{background: 'rgba(248,246,243,0.35)'}} />
+      <section
+        className="relative px-6 overflow-hidden flex items-center"
+        style={{height: '100dvh', background: 'linear-gradient(135deg, #0A1A2F 0%, #15325A 45%, #1B4B7A 100%)'}}
+      >
+        <div
+          className="absolute inset-0 opacity-[0.15] pointer-events-none"
+          style={{backgroundImage: 'radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '28px 28px'}}
+        />
         <div className="relative z-20 max-w-7xl mx-auto w-full pt-20">
         <div className="grid md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-7">
-            <div className="inline-block mb-3 px-4 py-2 bg-white rounded-full text-sm font-medium text-[#1B4B7A] border border-[#1B4B7A]/20">
+            <div className="inline-block mb-3 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium text-white border border-white/20">
               Software de gestión escolar colombiano
             </div>
-            <h1 className="font-display font-bold text-4xl md:text-7xl leading-[1.1] mb-4 text-[#1B4B7A]">
+            <h1 className="font-display font-bold text-4xl md:text-7xl leading-[1.1] mb-4 text-white">
               Todo el colegio,{' '}
               <span className="relative inline-block">
                 ordenado
@@ -145,23 +148,23 @@ export default function Home() {
               </span>
               {' '}y bajo control
             </h1>
-            <p className="text-base md:text-xl text-[#1B4B7A] font-medium mb-6 max-w-xl leading-relaxed drop-shadow-sm">
+            <p className="text-base md:text-xl text-white/80 font-medium mb-6 max-w-xl leading-relaxed">
               El sistema operativo escolar todo-en-uno que necesitan los colegios en Colombia. Sin hojas de cálculo, sin diez programas distintos.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 onClick={scrollToContact}
-                className="bg-[#1B4B7A] hover:bg-[#143A62] text-white font-semibold px-8 py-6 text-lg group"
+                className="bg-[#FF6B7A] hover:bg-[#FF5565] text-white font-semibold px-8 py-6 text-lg group"
               >
                 Solicita una demostración
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 variant="outline"
                 onClick={() => window.open('https://wa.me/573246868538', '_blank')}
-                className="border-2 border-[#1B4B7A] text-[#1B4B7A] hover:bg-[#1B4B7A] hover:text-white font-semibold px-8 py-6 text-lg"
+                className="border-2 border-white text-white hover:bg-white hover:text-[#1B4B7A] font-semibold px-8 py-6 text-lg bg-transparent"
               >
                 <svg className="mr-2 w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
@@ -170,52 +173,28 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="md:col-span-5 relative">
-            {/* Mobile: versión compacta */}
-            <div className="block md:hidden relative bg-white/90 rounded-xl shadow-xl p-3 border-2 border-[#1B4B7A]/10">
-              <div className="absolute -top-3 -right-2 bg-[#FF6B7A] text-white px-2 py-1 rounded-lg font-bold text-xs rotate-3">
+          <div className="md:col-span-5 relative flex items-center justify-center mt-10 md:mt-0">
+            <div
+              className="absolute w-64 h-64 md:w-[26rem] md:h-[26rem] rounded-full blur-3xl opacity-30 pointer-events-none"
+              style={{background: 'radial-gradient(circle, #FF6B7A 0%, transparent 70%)'}}
+            />
+            <div className="relative w-full max-w-[220px] md:max-w-sm">
+              <Image
+                src="/hero-student.webp"
+                alt="Estudiante colombiano usando la plataforma HALU en una tablet"
+                width={1100}
+                height={1749}
+                priority
+                className="w-full h-auto drop-shadow-2xl select-none"
+              />
+              <div className="absolute -top-2 -right-1 md:top-2 md:right-0 bg-white text-[#1B4B7A] px-3 py-1.5 rounded-lg font-bold text-xs md:text-sm shadow-lg rotate-3">
                 ✓ 100% colombiano
               </div>
-              <div className="flex flex-col gap-2 mt-1">
-                {[
-                  { icon: <GraduationCap className="w-3 h-3 text-white" />, color: 'bg-[#1B4B7A]', label: 'Académico completo' },
-                  { icon: <Brain className="w-3 h-3 text-white" />, color: 'bg-[#FF6B7A]', label: 'Inteligencia artificial' },
-                  { icon: <Bell className="w-3 h-3 text-white" />, color: 'bg-[#1B4B7A]', label: 'Comunicación en tiempo real' },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-2 bg-[#F8F6F3] px-2 py-1.5 rounded-lg">
-                    <div className={`w-5 h-5 ${item.color} rounded-md flex items-center justify-center flex-shrink-0`}>{item.icon}</div>
-                    <span className="text-xs font-semibold text-[#1B4B7A]">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            {/* Desktop: versión completa */}
-            <div className="hidden md:block relative bg-white rounded-2xl shadow-2xl p-6 border-4 border-[#1B4B7A]/10">
-              <div className="absolute -top-4 -right-4 bg-[#FF6B7A] text-white px-4 py-2 rounded-lg font-bold text-sm rotate-3">
-                ✓ 100% colombiano
-              </div>
-              <div className="space-y-4">
-                <div className="bg-[#F8F6F3] p-4 rounded-lg">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-[#1B4B7A] rounded-lg flex items-center justify-center"><GraduationCap className="w-6 h-6 text-white" /></div>
-                    <div className="text-sm font-semibold">Académico completo</div>
-                  </div>
-                  <div className="text-xs text-[#6B6B6B]">Mallas, planes de clase, notas y boletines</div>
+              <div className="absolute bottom-10 -left-2 md:bottom-16 md:-left-10 bg-white/95 backdrop-blur px-3 py-2 rounded-xl shadow-lg flex items-center gap-2">
+                <div className="w-7 h-7 bg-[#FF6B7A] rounded-md flex items-center justify-center flex-shrink-0">
+                  <Brain className="w-4 h-4 text-white" />
                 </div>
-                <div className="bg-[#F8F6F3] p-4 rounded-lg">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-[#FF6B7A] rounded-lg flex items-center justify-center"><Brain className="w-6 h-6 text-white" /></div>
-                    <div className="text-sm font-semibold">Inteligencia artificial</div>
-                  </div>
-                  <div className="text-xs text-[#6B6B6B]">Planeación automática con Google Gemini</div>
-                </div>
-                <div className="bg-[#F8F6F3] p-4 rounded-lg">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-[#1B4B7A] rounded-lg flex items-center justify-center"><Bell className="w-6 h-6 text-white" /></div>
-                    <div className="text-sm font-semibold">Comunicación en tiempo real</div>
-                  </div>
-                  <div className="text-xs text-[#6B6B6B]">Familias conectadas con el colegio</div>
-                </div>
+                <span className="text-xs font-semibold text-[#1B4B7A]">IA incluida</span>
               </div>
             </div>
           </div>
@@ -223,22 +202,36 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats Franja */}
-      <section className="bg-white border-b border-[#E5E3DF] py-10 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            {[
-              { valor: '14', label: 'Módulos activos', sub: 'académicos, admin y comunicación' },
-              { valor: '100%', label: 'En la nube', sub: 'accede desde cualquier dispositivo' },
-              { valor: '∞', label: 'Instituciones', sub: 'arquitectura multi-tenant escalable' },
-              { valor: '108', label: 'Preguntas ICFES', sub: 'incluidas desde el primer día' },
-            ].map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-[#1B4B7A] mb-1">{stat.valor}</div>
-                <div className="font-semibold text-[#2C2C2C] text-sm md:text-base mb-1">{stat.label}</div>
-                <div className="text-xs text-[#6B6B6B] leading-tight">{stat.sub}</div>
-              </div>
-            ))}
+      {/* Franja utilitaria (bitono navy/coral) */}
+      <section className="relative">
+        <div className="grid md:grid-cols-12">
+          <div className="md:col-span-8 py-10 px-6" style={{background: '#10233D'}}>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+              {[
+                { valor: '14', label: 'Módulos activos', sub: 'académicos, admin y comunicación' },
+                { valor: '100%', label: 'En la nube', sub: 'accede desde cualquier dispositivo' },
+                { valor: '∞', label: 'Instituciones', sub: 'arquitectura multi-tenant escalable' },
+                { valor: '108', label: 'Preguntas ICFES', sub: 'incluidas desde el primer día' },
+              ].map((stat, i) => (
+                <div key={i} className="text-center md:text-left">
+                  <div className="text-3xl md:text-4xl font-bold text-white mb-1">{stat.valor}</div>
+                  <div className="font-semibold text-white text-sm md:text-base mb-1">{stat.label}</div>
+                  <div className="text-xs text-white/60 leading-tight">{stat.sub}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="md:col-span-4 py-8 px-6 flex flex-col justify-center gap-3 items-center md:items-start text-center md:text-left" style={{background: '#FF6B7A'}}>
+            <p className="text-white font-semibold text-lg leading-snug">
+              ¿Listo para ordenar tu colegio?
+            </p>
+            <Button
+              onClick={scrollToContact}
+              className="bg-white hover:bg-white/90 text-[#FF6B7A] font-semibold px-6 group"
+            >
+              Habla con un asesor
+              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Button>
           </div>
         </div>
       </section>
