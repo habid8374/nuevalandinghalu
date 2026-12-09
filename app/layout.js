@@ -39,6 +39,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'HALU Plataforma | Gestión Escolar Colombiana',
     description: 'Sistema operativo escolar para colegios en Colombia. 14 módulos, IA, pagos en línea.',
+    images: ['https://haluplataform.com/og-image.jpg'],
   },
   robots: { index: true, follow: true },
 }
