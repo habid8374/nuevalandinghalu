@@ -189,7 +189,7 @@ export default function Home() {
       {/* Hero Section */}
       <section
         className="relative px-6 overflow-hidden flex items-center"
-        style={{height: '100dvh', background: '#0A1A2F'}}
+        style={{minHeight: '100dvh', background: '#0A1A2F'}}
       >
         <div
           className="absolute inset-0 pointer-events-none"
