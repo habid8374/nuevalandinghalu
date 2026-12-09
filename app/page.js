@@ -24,32 +24,11 @@ import {
   FlaskConical,
   Calculator,
   Award,
-  Landmark
+  Landmark,
+  Menu,
+  X,
+  ChevronDown
 } from 'lucide-react';
-
-function IntroVideo({ onFinish }) {
-  return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-6" style={{background: '#0A0A0A'}}>
-      <button
-        onClick={onFinish}
-        className="absolute top-6 right-6 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-2 rounded-full transition-all duration-200 border border-white/20"
-      >
-        Saltar →
-      </button>
-      <div className="relative w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl">
-        <video
-          autoPlay
-          muted
-          playsInline
-          onEnded={onFinish}
-          className="w-full"
-        >
-          <source src="/intro.mp4" type="video/mp4" />
-        </video>
-      </div>
-    </div>
-  );
-}
 
 function FAQItem({ pregunta, respuesta }) {
   const [open, setOpen] = useState(false);
@@ -72,11 +51,7 @@ function FAQItem({ pregunta, respuesta }) {
 }
 
 export default function Home() {
-  const [showIntro, setShowIntro] = useState(true);
-
-  const handleIntroFinish = () => {
-    setShowIntro(false);
-  };
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const scrollToContact = () => {
     document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
@@ -89,37 +64,109 @@ export default function Home() {
   };
 
   return (
-    <>
-    {showIntro && <IntroVideo onFinish={handleIntroFinish} />}
     <div className="bg-[#F8F6F3] text-[#2C2C2C] overflow-x-hidden">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-[#E5E3DF]">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <img src="/halu-logo.png" alt="HALU" className="h-12 rounded-lg" />
-          </div>
-          <nav className="hidden md:flex gap-8 text-sm font-medium">
-            <a href="#plataforma" className="hover:text-[#FF6B7A] transition-colors">Plataforma</a>
-            <a href="#modulos" className="hover:text-[#FF6B7A] transition-colors">Módulos</a>
-            <a href="#planes" className="hover:text-[#FF6B7A] transition-colors">Planes</a>
-          </nav>
-          <div className="flex items-center gap-3">
-            <a
-              href="https://app.haluplataform.com/accounts/login/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 border-2 border-[#1B4B7A] text-[#1B4B7A] hover:bg-[#1B4B7A] hover:text-white font-medium px-3 md:px-5 py-2 rounded-md transition-colors text-xs md:text-sm"
+      <header className="fixed top-0 inset-x-0 z-50 px-3 md:px-4 pt-3 md:pt-4">
+        <div className="max-w-6xl mx-auto rounded-[28px] md:rounded-full bg-white/80 backdrop-blur-xl border border-white/60 shadow-[0_8px_30px_rgba(27,75,122,0.12)]">
+          <div className="px-4 md:px-6 py-2.5 md:py-3 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 flex-shrink-0">
+              <img src="/halu-logo.png" alt="HALU" className="h-9 md:h-11 rounded-lg" />
+            </div>
+
+            {/* Nav desktop */}
+            <nav className="hidden md:flex items-center gap-1 text-sm font-semibold text-[#1B4B7A]">
+              <a href="#plataforma" className="px-4 py-2 rounded-full hover:bg-[#1B4B7A]/[0.06] transition-colors">
+                Plataforma
+              </a>
+              <div className="group relative">
+                <a href="#modulos" className="px-4 py-2 rounded-full hover:bg-[#1B4B7A]/[0.06] transition-colors inline-flex items-center gap-1">
+                  Módulos
+                  <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" />
+                </a>
+                {/* Mega menú */}
+                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200">
+                  <div className="w-[560px] bg-white rounded-2xl shadow-2xl border border-[#E5E3DF] p-3 grid grid-cols-3 gap-2">
+                    {[
+                      { icon: BookOpen, title: 'Académico', desc: 'Mallas, notas y boletines', color: '#1B4B7A' },
+                      { icon: Users, title: 'Administrativo', desc: 'Matrícula, pagos y QR', color: '#FF6B7A' },
+                      { icon: Bell, title: 'Comunicación', desc: 'Familias conectadas', color: '#1B4B7A' },
+                    ].map((m, i) => (
+                      <a key={i} href="#modulos" className="flex flex-col gap-2 p-4 rounded-xl hover:bg-[#F8F6F3] transition-colors">
+                        <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{background: `${m.color}1A`}}>
+                          <m.icon className="w-5 h-5" style={{color: m.color}} />
+                        </div>
+                        <div className="font-bold text-sm text-[#1B4B7A]">{m.title}</div>
+                        <div className="text-xs text-[#6B6B6B] font-normal leading-snug">{m.desc}</div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <a href="#planes" className="px-4 py-2 rounded-full hover:bg-[#1B4B7A]/[0.06] transition-colors">
+                Planes
+              </a>
+            </nav>
+
+            <div className="hidden md:flex items-center gap-3 flex-shrink-0">
+              <a
+                href="https://app.haluplataform.com/accounts/login/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 border-2 border-[#1B4B7A] text-[#1B4B7A] hover:bg-[#1B4B7A] hover:text-white font-medium px-5 py-2 rounded-full transition-colors text-sm"
+              >
+                Ingresar
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <Button
+                onClick={scrollToContact}
+                className="bg-[#FF6B7A] hover:bg-[#FF5565] text-white font-medium px-6 rounded-full text-sm"
+              >
+                Contáctanos
+              </Button>
+            </div>
+
+            {/* Toggle móvil */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-[#1B4B7A]/[0.06] text-[#1B4B7A] flex-shrink-0"
+              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={mobileMenuOpen}
             >
-              Ingresar
-              <ArrowRight className="w-3 h-3 md:w-4 md:h-4" />
-            </a>
-            <Button
-              onClick={scrollToContact}
-              className="bg-[#FF6B7A] hover:bg-[#FF5565] text-white font-medium px-3 md:px-6 text-xs md:text-sm"
-            >
-              Contáctanos
-            </Button>
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
+
+          {/* Panel móvil */}
+          {mobileMenuOpen && (
+            <div className="md:hidden px-4 pb-4 pt-1 flex flex-col gap-1 border-t border-[#E5E3DF] mx-4">
+              <a href="#plataforma" onClick={() => setMobileMenuOpen(false)} className="px-4 py-3 rounded-xl hover:bg-[#F8F6F3] font-semibold text-[#1B4B7A]">
+                Plataforma
+              </a>
+              <a href="#modulos" onClick={() => setMobileMenuOpen(false)} className="px-4 py-3 rounded-xl hover:bg-[#F8F6F3] font-semibold text-[#1B4B7A]">
+                Módulos
+              </a>
+              <a href="#planes" onClick={() => setMobileMenuOpen(false)} className="px-4 py-3 rounded-xl hover:bg-[#F8F6F3] font-semibold text-[#1B4B7A]">
+                Planes
+              </a>
+              <div className="flex flex-col gap-2 mt-2 pt-3 border-t border-[#E5E3DF]">
+                <a
+                  href="https://app.haluplataform.com/accounts/login/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1 border-2 border-[#1B4B7A] text-[#1B4B7A] font-semibold px-5 py-2.5 rounded-xl text-sm"
+                >
+                  Ingresar
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <Button
+                  onClick={() => { setMobileMenuOpen(false); scrollToContact(); }}
+                  className="bg-[#FF6B7A] hover:bg-[#FF5565] text-white font-semibold rounded-xl"
+                >
+                  Contáctanos
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </header>
 
@@ -132,7 +179,7 @@ export default function Home() {
           className="absolute inset-0 opacity-[0.15] pointer-events-none"
           style={{backgroundImage: 'radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize: '28px 28px'}}
         />
-        <div className="relative z-20 max-w-7xl mx-auto w-full pt-20">
+        <div className="relative z-20 max-w-7xl mx-auto w-full pt-24 md:pt-28">
         <div className="grid md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-7">
             <div className="inline-block mb-3 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium text-white border border-white/20">
@@ -237,7 +284,7 @@ export default function Home() {
       </section>
 
       {/* Problema Antes/Después */}
-      <section className="py-24 px-6 max-w-7xl mx-auto">
+      <section id="plataforma" className="py-24 px-6 max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="font-display font-bold text-4xl md:text-5xl text-[#1B4B7A] mb-4">
             Del caos al orden
@@ -1493,6 +1540,5 @@ export default function Home() {
         </div>
       </footer>
     </div>
-    </>
   );
 }
